@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a commutative complex C*-algebra",
+      "id": "commutative-cstar",
+      "lean_fragment": "∀ (A : Type*) [NonUnitalCommCStarAlgebra A]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $P(x)=\\prod_{j=1}^{n}(x-a_j)$, where $n\\ge 2$ and $a_j\\in A$",
+      "id": "split-polynomial",
+      "lean_fragment": "def krishnaDualPoly",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The derivative $P'(x)$ is the sum of the $n$ products obtained by omitting one factor at a time.",
+      "id": "omitted-factor-derivative",
+      "lean_fragment": "∑ j : Fin n, krishnaFactorProduct ((List.ofFn fun i => z - a i).eraseIdx j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $z\\in A$ with $P'(z)\\ne 0$, there exists $w\\in A$ with $P'(w)=0$",
+      "id": "critical-witness",
+      "lean_fragment": "∃ w : A, krishnaDualDerivative a w = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{n^2}(z-w)P'(z)P'(z)^*(z-w)^*\n\\le (P(z)-P(w))(P(z)-P(w))^*.",
+      "id": "positive-order-lower-bound",
+      "lean_fragment": "star b * b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b11389270f06f29e7710a0296979ab80e61f152d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for one critical point in the algebra for each noncritical input to a split polynomial of degree at least two. The order inequality is expressed by positivity of its difference.",
+      "credit": "K. Mahesh Krishna stated the C*-algebraic strong form in arXiv:2206.08154v1, Conjecture 3.2, and established degree-two equality in the proof of Theorem 3.3. Vladimir Dubinin and Toshiyuki Sugawa proposed the scalar antecedent in 2009.",
+      "motivation": "The scalar Dubinin–Sugawa lower bound motivates an order inequality over a commutative complex C*-algebra.",
+      "statement": "Let $A$ be a commutative complex C*-algebra and let $P(x)=\\prod_{j=1}^{n}(x-a_j)$, where $n\\ge 2$ and $a_j\\in A$. For every $z\\in A$ with $P'(z)\\ne 0$, there exists $w\\in A$ with $P'(w)=0$ such that\n\n$$\n\\frac{1}{n^2}(z-w)P'(z)P'(z)^*(z-w)^*\n\\le (P(z)-P(w))(P(z)-P(w))^*.\n$$",
+      "title": "C*-algebraic Dubinin–Sugawa Dual Mean Value Conjecture (Strong Form)"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对任意次数至少为二的分裂多项式及其非临界点，在同一代数中选出一个临界点，使对应差值为正元。",
+      "credit": "K. Mahesh Krishna 在 arXiv:2206.08154v1 猜想 3.2 提出 C* 代数强形式，并在定理 3.3 的证明中给出二次等式。Vladimir Dubinin 与 Toshiyuki Sugawa 在 2009 年提出标量猜想。",
+      "motivation": "杜比宁与须川提出的标量对偶中值下界，引出了交换复 C* 代数上的正序不等式。",
+      "statement": "设 $A$ 为交换复 C* 代数，$P(x)=\\prod_{j=1}^{n}(x-a_j)$，其中 $n\\ge 2$ 且 $a_j\\in A$。对每个满足 $P'(z)\\ne 0$ 的 $z\\in A$，存在 $w\\in A$ 满足 $P'(w)=0$，且\n\n$$\n\\frac{1}{n^2}(z-w)P'(z)P'(z)^*(z-w)^*\n\\le (P(z)-P(w))(P(z)-P(w))^*.\n$$",
+      "title": "C* 代数上的杜比宁–杉川对偶中值猜想（强形式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-030232-145D-CStarDubininSugawaDualMeanValueStrongForm",
+  "review_scope": {
+    "boundary_cases": "The lowest degree is two, so every derivative summand has at least one factor. Roots may repeat and the order relation includes equality.",
+    "correspondence": {
+      "conclusion": "There is a single w in A with P′(w)=0 and with the 1/n² order lower bound on the positive product of P(z)−P(w) and its adjoint.",
+      "correspondence": "Finite indexing preserves the source factors including multiplicity. Deleting a given factor yields its derivative summand. Subtracting the two sides and taking a positive square root converts between the source inequality and the existential factorization in Lean.",
+      "definitions": "Finite indexed factors and their omitted-factor derivative are explicit. A positive difference in a C*-algebra is exactly star b * b for some b in that algebra.",
+      "hypotheses": "A commutative complex C*-algebra, a split product of n ≥ 2 linear factors with roots in A, and an input z with P′(z) ≠ 0.",
+      "reviewer": "site-review-97_Z4jLM5WvV452qucMWDMCX-fr45Fm7w0CcP7ULt3g",
+      "scope": "The unrestricted-degree order statement of Conjecture 3.2. The norm quotient in Conjecture 3.1, the scalar antecedent and the degree-two theorem have their own scopes.",
+      "source_statement": "K. Mahesh Krishna, arXiv:2206.08154v1, p. 7, Conjecture 3.2, with the derivative defined in §2 on p. 4."
+    },
+    "dependencies": "ArXiv v1 §§2–3, the C*-positive cone characterization, and the fixed Lean source from the administration review coordinates.",
+    "domains": "Any commutative complex C*-algebra, with or without a unit. All variables z, w and roots a_j are elements of the same algebra.",
+    "nonvacuity": "The scalar test P(x)=x² at z=1 has P′(z)=2 and the critical witness 0. The source proves this type of equality throughout degree two.",
+    "preparer": "site-publication-b11389270f06f29e7710a0296979ab80e61f152d",
+    "reviewer": "site-review-97_Z4jLM5WvV452qucMWDMCX-fr45Fm7w0CcP7ULt3g",
+    "source_sha256": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c",
+    "target_digest": "5bba315f46c105972f204ce80a2b5f0e6b09ae646ac3b3c0e7cea036ab034957"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2206.08154v1, §3, Conjecture 3.2, p. 7. The product and derivative conventions are in §2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "K. Mahesh Krishna formulated the C*-algebraic strong form in 2022 and established equality for degree two in the proof of Theorem 3.3. Dubinin and Sugawa formulated the scalar conjecture in 2009, as cited in §1 of Krishna's paper.",
+    "revision": "b11389270f06f29e7710a0296979ab80e61f152d",
+    "sha256": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c"
+  },
+  "source_digest": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c",
+  "sources": {
+    "README.md": {
+      "sha256": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Algebra.BigOperators.Fin\n\nopen scoped BigOperators\n\n/-- Product of a nonempty list in a potentially nonunital algebra.\nThe empty-list branch is unused in the conjecture. -/\ndef krishnaFactorProduct {A : Type*} [Mul A] [Zero A] : List A → A\n  | [] => 0\n  | x :: xs => xs.foldl (· * ·) x\n\n/-- The product of the given linear factors, with multiplicities. -/\ndef krishnaDualPoly {A : Type*} [NonUnitalCommRing A] {n : ℕ}\n    (a : Fin n → A) (z : A) : A :=\n  krishnaFactorProduct (List.ofFn fun j => z - a j)\n\n/-- The derivative is the sum of products with one factor omitted. -/\ndef krishnaDualDerivative {A : Type*} [NonUnitalCommRing A] {n : ℕ}\n    (a : Fin n → A) (z : A) : A :=\n  ∑ j : Fin n, krishnaFactorProduct ((List.ofFn fun i => z - a i).eraseIdx j.val)\n\n/-- Krishna's arXiv v1 Conjecture 3.2, with the C*-order written using its positive cone. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (A : Type*) [NonUnitalCommCStarAlgebra A] (n : ℕ), 2 ≤ n →\n    ∀ (a : Fin n → A) (z : A), krishnaDualDerivative a z ≠ 0 →\n      ∃ w : A, krishnaDualDerivative a w = 0 ∧\n        ∃ b : A,\n          (krishnaDualPoly a z - krishnaDualPoly a w) *\n              star (krishnaDualPoly a z - krishnaDualPoly a w) -\n            ((1 : ℂ) / (n : ℂ) ^ 2) •\n              ((z - w) * krishnaDualDerivative a z *\n                star (krishnaDualDerivative a z) * star (z - w)) =\n          star b * b\n",
+    "state": "preparing",
+    "target_digest": "5bba315f46c105972f204ce80a2b5f0e6b09ae646ac3b3c0e7cea036ab034957"
+  },
+  "target_id": "proposition"
+}

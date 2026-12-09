@@ -24,6 +24,30 @@
           "value": "该猜想问标量对偶中值下界能否推广到任意交换 C* 代数的正序。在连续函数代数中，它要求在整个底空间上用同一个连续临界点函数满足不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The lowest degree is two, so every derivative summand has at least one factor. Roots may repeat and the order relation includes equality.",
+        "correspondence": {
+          "conclusion": "There is a single w in A with P′(w)=0 and with the 1/n² order lower bound on the positive product of P(z)−P(w) and its adjoint.",
+          "correspondence": "Finite indexing preserves the source factors including multiplicity. Deleting a given factor yields its derivative summand. Subtracting the two sides and taking a positive square root converts between the source inequality and the existential factorization in Lean.",
+          "definitions": "Finite indexed factors and their omitted-factor derivative are explicit. A positive difference in a C*-algebra is exactly star b * b for some b in that algebra.",
+          "hypotheses": "A commutative complex C*-algebra, a split product of n ≥ 2 linear factors with roots in A, and an input z with P′(z) ≠ 0.",
+          "reviewer": "site-review-97_Z4jLM5WvV452qucMWDMCX-fr45Fm7w0CcP7ULt3g",
+          "scope": "The unrestricted-degree order statement of Conjecture 3.2. The norm quotient in Conjecture 3.1, the scalar antecedent and the degree-two theorem have their own scopes.",
+          "source_statement": "K. Mahesh Krishna, arXiv:2206.08154v1, p. 7, Conjecture 3.2, with the derivative defined in §2 on p. 4."
+        },
+        "dependencies": "ArXiv v1 §§2–3, the C*-positive cone characterization, and the fixed Lean source from the administration review coordinates.",
+        "domains": "Any commutative complex C*-algebra, with or without a unit. All variables z, w and roots a_j are elements of the same algebra.",
+        "evidence": {
+          "audit_sha256": "5dfac32a2c20bb19c2898406700ed7b3ae94102861c696ec0ad2ca7ab7e45523",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b1883e8403e22ca6e0c7178c3027e07465d79f0042ea551c71f08653a87b9ee"
+        },
+        "nonvacuity": "The scalar test P(x)=x² at z=1 has P′(z)=2 and the critical witness 0. The source proves this type of equality throughout degree two.",
+        "preparer": "site-publication-b11389270f06f29e7710a0296979ab80e61f152d",
+        "reviewer": "site-review-97_Z4jLM5WvV452qucMWDMCX-fr45Fm7w0CcP7ULt3g",
+        "source_sha256": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c",
+        "target_digest": "5bba315f46c105972f204ce80a2b5f0e6b09ae646ac3b3c0e7cea036ab034957"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "b11389270f06f29e7710a0296979ab80e61f152d",
         "sha256": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bba315f46c105972f204ce80a2b5f0e6b09ae646ac3b3c0e7cea036ab034957"
     }
   }
