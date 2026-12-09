@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Unital examples and nonunital examples are available. The implication is vacuous for the zero algebra.",
+      "clause": "commutative-cstar",
+      "conclusion": "All subsequent variables and expressions live in the same A.",
+      "definitions": "The typeclass supplies the complete normed commutative complex algebra structure, involution and C*-identity.",
+      "dependencies": "ArXiv v1, p. 7, opening sentence of Conjecture 3.2.",
+      "hypotheses": "Conjecture 3.2 requires commutativity and gives no unit hypothesis.",
+      "nonvacuity": "The scalar algebra ℂ and the continuous-function algebra C(S¹,ℂ) are both allowed.",
+      "quantifiers": "For every complex commutative C*-algebra A, universe-polymorphically.",
+      "scope_and_credit": "K. Mahesh Krishna formulated this C*-algebraic conjecture in 2022.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the product has two factors. The auxiliary empty list value is never used.",
+      "clause": "split-polynomial",
+      "conclusion": "The expression is the monic split product of the n factors x−a_j.",
+      "definitions": "Fin n labels the factors. List.ofFn puts them in index order and krishnaFactorProduct multiplies the nonempty list.",
+      "dependencies": "ArXiv v1, pp. 4 and 7, §2 definition and Conjecture 3.2.",
+      "hypotheses": "All coefficients a_j are elements of A and repetitions are permitted.",
+      "nonvacuity": "Repeated zero roots give P(x)=x² over ℂ at n=2.",
+      "quantifiers": "Each natural n ≥ 2 and each n-tuple of roots in A are arbitrary.",
+      "scope_and_credit": "The factor count n agrees with the degree parameter used in the displayed source formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=2 each omitted-factor product is a singleton. Equal factors retain their separate contributions.",
+      "clause": "omitted-factor-derivative",
+      "conclusion": "This realizes the omitted-factor derivative in §2 at both z and w.",
+      "definitions": "eraseIdx removes the factor by position. krishnaFactorProduct multiplies the remaining factors.",
+      "dependencies": "ArXiv v1, p. 4, displayed definition of P′.",
+      "hypotheses": "There are n−1 ≥ 1 factors after removal.",
+      "nonvacuity": "For P(x)=x² over ℂ it evaluates to 2x.",
+      "quantifiers": "The sum ranges once over every root position, at every evaluation point.",
+      "scope_and_credit": "The source derivative is defined directly on the factorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The derivative conditions imply w ≠ z. A critical input z imposes no obligation.",
+      "clause": "critical-witness",
+      "conclusion": "The same w in A is critical and satisfies the ensuing order bound.",
+      "definitions": "Criticality is evaluated by the omitted-factor derivative at the element itself.",
+      "dependencies": "ArXiv v1, pp. 4–5 criticality gloss and p. 7 Conjecture 3.2.",
+      "hypotheses": "The noncritical input z satisfies P′(z) ≠ 0.",
+      "nonvacuity": "For P(x)=x² and z=1 over ℂ the critical witness is 0.",
+      "quantifiers": "Universally quantify z and put the existence of w under P′(z) ≠ 0.",
+      "scope_and_credit": "The quantifier requires a single algebra element. For C(X,ℂ) this means one continuous function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the positive difference can be zero, with b=0.",
+      "clause": "positive-order-lower-bound",
+      "conclusion": "The right side minus the left side belongs to the positive cone, with the same involutions and factor order as the source.",
+      "definitions": "The positive cone consists of b* b, using the positive square root within A, including for nonunital A. Complex scalar multiplication by 1/n² is positive real scaling.",
+      "dependencies": "ArXiv v1, p. 7, Conjecture 3.2 and the equality in the proof of Theorem 3.3.",
+      "hypotheses": "The index condition n≥2 makes the denominator nonzero.",
+      "nonvacuity": "For P(x)=x², z=1 and w=0 over ℂ, both sides are 1.",
+      "quantifiers": "For the selected critical w, the order bound is witnessed by some b in the same A.",
+      "scope_and_credit": "Krishna proves degree two. Dubinin and Sugawa proposed the scalar lower bound in 2009. The norm quotient of Conjecture 3.1 has separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b1883e8403e22ca6e0c7178c3027e07465d79f0042ea551c71f08653a87b9ee",
+  "repository": "lean4human/L4H-20261209-030232-145D-CStarDubininSugawaDualMeanValueStrongForm",
+  "reviewer_operation": "site-review-97_Z4jLM5WvV452qucMWDMCX-fr45Fm7w0CcP7ULt3g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched the published revision, frozen README and exact Lean bytes to the arXiv v1 statement and derivative definition. All source hypotheses enter before the common critical witness. The denominator names one factor count and the inequality has the source direction and involutions. C*-positivity gives the two-way correspondence with the Lean witness b. The published journal version retains Conjecture 3.2 and gives degree-two equality in the proof of Theorem 3.1. The original-conjecture credit belongs to K. Mahesh Krishna. The scalar attribution is to Dubinin and Sugawa.",
+  "source_digest": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c",
+  "target_id": "proposition"
+}
