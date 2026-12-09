@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-030232-145D-CStarDubininSugawaDualMeanValueStrongForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a commutative complex C*-algebra and let $P(x)=\\prod_{j=1}^{n}(x-a_j)$, where $n\\ge 2$ and $a_j\\in A$. For every $z\\in A$ with $P'(z)\\ne 0$, there exists $w\\in A$ with $P'(w)=0$ such that\n\n$$\n\\frac{1}{n^2}(z-w)P'(z)P'(z)^*(z-w)^*\n\\le (P(z)-P(w))(P(z)-P(w))^*.\n$$",
+          "title": "C*-algebraic Dubinin–Sugawa Dual Mean Value Conjecture (Strong Form)",
+          "value": "The conjecture asks whether the scalar dual mean value bound extends to the positive order of every commutative C*-algebra. For algebras of continuous functions, it requires one continuous critical point satisfying the inequality across the entire underlying space."
+        },
+        "zh": {
+          "statement": "设 $A$ 为交换复 C* 代数，$P(x)=\\prod_{j=1}^{n}(x-a_j)$，其中 $n\\ge 2$ 且 $a_j\\in A$。对每个满足 $P'(z)\\ne 0$ 的 $z\\in A$，存在 $w\\in A$ 满足 $P'(w)=0$，且\n\n$$\n\\frac{1}{n^2}(z-w)P'(z)P'(z)^*(z-w)^*\n\\le (P(z)-P(w))(P(z)-P(w))^*.\n$$",
+          "title": "C* 代数上的杜比宁–杉川对偶中值猜想（强形式）",
+          "value": "该猜想问标量对偶中值下界能否推广到任意交换 C* 代数的正序。在连续函数代数中，它要求在整个底空间上用同一个连续临界点函数满足不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "arXiv:2206.08154v1, §3, Conjecture 3.2, p. 7. The product and derivative conventions are in §2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "K. Mahesh Krishna formulated the C*-algebraic strong form in 2022 and established equality for degree two in the proof of Theorem 3.3. Dubinin and Sugawa formulated the scalar conjecture in 2009, as cited in §1 of Krishna's paper.",
+        "revision": "b11389270f06f29e7710a0296979ab80e61f152d",
+        "sha256": "a16d29d4b06a738435562b265b1f45955408a02920ce2fb4627892de6dd4637c"
+      },
+      "state": "preparing",
+      "target_digest": "5bba315f46c105972f204ce80a2b5f0e6b09ae646ac3b3c0e7cea036ab034957"
+    }
+  }
 }
